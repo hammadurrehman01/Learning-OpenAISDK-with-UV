@@ -21,31 +21,6 @@ set_tracing_disabled(disabled=True)
 
 
 ############### THIS IS AGENT LEVEL ############ 
-# external_client: AsyncOpenAI = AsyncOpenAI(
-#     api_key=gemini_api_key,
-#     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
-# )
-
-# my_model: OpenAIChatCompletionsModel = OpenAIChatCompletionsModel(
-#     model="gemini-2.5-flash",
-#     openai_client=external_client
-# )
-
-# async def call_agent():
-#   agent = Agent(
-#       name="my_agent",
-#       instructions="You are a helpful math assistant.",
-#       model=my_model
-#   )
-#   result: Runner = await Runner.run(agent, f"Why maths important for AI Agents")
-#   print(result.final_output)
-
-# asyncio.run(call_agent())
-
-
-
-
-############### THIS IS RUN LEVEL ############ 
 external_client: AsyncOpenAI = AsyncOpenAI(
     api_key=gemini_api_key,
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -56,13 +31,38 @@ my_model: OpenAIChatCompletionsModel = OpenAIChatCompletionsModel(
     openai_client=external_client
 )
 
-config = RunConfig(
-    model=my_model,
-    model_provider=external_client,
-    tracing_disabled=True
-)
+async def call_agent():
+  agent = Agent(
+      name="my_agent",
+      instructions="You are a helpful math assistant.",
+      model=my_model
+  )
+  result: Runner = await Runner.run(agent, f"Why maths important for AI Agents")
+  print(result.final_output)
 
-agent: Agent = Agent(name="Assistant", instructions="You are a helpful assistant")
-result: Runner = Runner.run_sync(agent, "How are you?", run_config=config)
+asyncio.run(call_agent())
 
-print(result.final_output)
+
+
+
+############### THIS IS RUN LEVEL ############ 
+# external_client: AsyncOpenAI = AsyncOpenAI(
+#     api_key=gemini_api_key,
+#     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+# )
+
+# my_model: OpenAIChatCompletionsModel = OpenAIChatCompletionsModel(
+#     model="gemini-2.5-flash",
+#     openai_client=external_client
+# )
+
+# config = RunConfig(
+#     model=my_model,
+#     model_provider=external_client,
+#     tracing_disabled=True
+# )
+
+# agent: Agent = Agent(name="Assistant", instructions="You are a helpful assistant")
+# result: Runner = Runner.run_sync(agent, "How are you?", run_config=config)
+
+# print(result.final_output)
